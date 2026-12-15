@@ -6,3 +6,46 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Playwright artifacts and test output
+/tests/screenshots/
+/results.xml
+*.trace
+trace.zip
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and coverage
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/coverage/
+.nyc_output/
+
+# TypeScript build output
+*.js.map
+*.d.ts.map
+*.tsbuildinfo
+
+# Dependency caches
+.npm/
+.yarn/
+.pncache/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.iml
+
+# OS files
+.DS_Store
+Thumbs.db
