@@ -4,9 +4,10 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "D:\\Training\\vamsiTraining\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "Select.spec.ts",
-      "-g",
-      "dropdown\\s+Handling$"
+      "tests/Actions/Autosuggestion.spec.ts",
+      "--grep",
+      "using filter",
+      "--list"
     ],
     "configFile": "D:\\Training\\vamsiTraining\\playwright.config.ts",
     "rootDir": "D:/Training/vamsiTraining/tests",
@@ -19,18 +20,14 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {
-      "actualWorkers": 1
-    },
+    "metadata": {},
     "preserveOutput": "always",
     "projects": [
       {
         "outputDir": "D:/Training/vamsiTraining/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "id": "chromium",
         "name": "chromium",
         "testDir": "D:/Training/vamsiTraining/tests",
@@ -50,9 +47,7 @@
         "outputDir": "D:\\Training\\vamsiTraining\\test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "name": "chromium",
         "testDir": "D:\\Training\\vamsiTraining\\tests",
         "snapshotDir": "D:\\Training\\vamsiTraining\\tests",
@@ -123,13 +118,13 @@
   },
   "suites": [
     {
-      "title": "Actions\\Select.spec.ts",
-      "file": "Actions/Select.spec.ts",
+      "title": "Actions\\Autosuggestion.spec.ts",
+      "file": "Actions/Autosuggestion.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "dropdown Handling",
+          "title": "Select a city from the From suggestions using filter",
           "ok": true,
           "tags": [],
           "tests": [
@@ -139,33 +134,13 @@
               "expectedStatus": "passed",
               "projectId": "chromium",
               "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 11850,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-11T15:59:26.113Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "D:\\Training\\vamsiTraining\\test-results\\Actions-Select-dropdown-Handling-chromium\\trace.zip"
-                    }
-                  ]
-                }
-              ],
-              "status": "expected"
+              "results": [],
+              "status": "skipped"
             }
           ],
-          "id": "4796162032d807f8c5b8-58899f5d7366bdfbe758",
-          "file": "Actions/Select.spec.ts",
-          "line": 3,
+          "id": "63c4d78e56996c6d9979-c45004619f4e0ce0b66a",
+          "file": "Actions/Autosuggestion.spec.ts",
+          "line": 23,
           "column": 5
         }
       ]
@@ -173,10 +148,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T15:59:25.287Z",
-    "duration": 15630.507000000001,
-    "expected": 1,
-    "skipped": 0,
+    "startTime": "2026-12-17T18:36:31.039Z",
+    "duration": 84.62000000000012,
+    "expected": 0,
+    "skipped": 1,
     "unexpected": 0,
     "flaky": 0
   }

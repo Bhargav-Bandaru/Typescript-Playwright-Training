@@ -1,11 +1,8 @@
-<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="15.630507000000001">
-<testsuite name="Actions\Select.spec.ts" timestamp="2026-12-11T15:59:25.354Z" hostname="chromium" tests="1" failures="0" skipped="0" time="11.85" errors="0">
-<testcase name="dropdown Handling" classname="Actions\Select.spec.ts" time="11.85">
-<system-out>
-<![CDATA[
-[[ATTACHMENT|test-results\Actions-Select-dropdown-Handling-chromium\trace.zip]]
-]]>
-</system-out>
+<testsuites id="" name="" tests="1" failures="0" skipped="1" errors="0" time="0.08462000000000011">
+<testsuite name="Actions\Autosuggestion.spec.ts" timestamp="2026-12-17T18:36:31.122Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Select a city from the From suggestions using filter" classname="Actions\Autosuggestion.spec.ts">
+<skipped>
+</skipped>
 </testcase>
 </testsuite>
 </testsuites>

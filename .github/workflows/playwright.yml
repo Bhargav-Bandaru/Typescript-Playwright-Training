@@ -1,5 +1,25 @@
 name: Playwright Tests
 on:
+  workflow_dispatch:
+    inputs:
+      TestFile:
+        description: "Test file to run (leave blank to run all tests)"
+        type: string
+        required: false
+        default: "tests/Actions/Autosuggestion.spec.ts"
+      TestName:
+        description: "Optional test title or regex to run within the selected file"
+        type: string
+        required: false
+      Runner:
+        description: "Operating system"
+        type: choice
+        required: true
+        default: ubuntu-latest
+        options:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
   push:
     branches: [ main, master ]
   pull_request:
@@ -7,7 +27,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.Runner || 'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -15,10 +35,26 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+    - name: Install Playwright browsers and Linux dependencies
+      if: runner.os == 'Linux'
+      run: npx playwright install --with-deps chromium
+    - name: Install Playwright browsers
+      if: runner.os != 'Linux'
+      run: npx playwright install chromium
     - name: Run Playwright tests
-      run: npx playwright test
+      shell: bash
+      env:
+        TEST_FILE: ${{ inputs.TestFile }}
+        TEST_NAME: ${{ inputs.TestName }}
+      run: |
+        args=()
+        if [[ -n "$TEST_FILE" ]]; then
+          args+=("$TEST_FILE")
+        fi
+        if [[ -n "$TEST_NAME" ]]; then
+          args+=(--grep "$TEST_NAME")
+        fi
+        npx playwright test "${args[@]}"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
